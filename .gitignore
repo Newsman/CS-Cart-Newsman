@@ -12,6 +12,8 @@ Thumbs.db
 # Logs
 var/log/
 
-# Composer
+# Composer (the root composer.json only describes the package for Packagist; the addon installs its own vendor/)
+/composer.lock
+/vendor/
 src/app/addons/newsman/composer.lock
 src/app/addons/newsman/vendor/

@@ -1,0 +1,34 @@
+{
+	"name": "newsman/cscart-newsman",
+	"description": "Newsman addon for CS-Cart.",
+	"license": "Apache-2.0",
+	"type": "cscart-addon",
+	"authors": [
+		{
+			"name": "Newsman",
+			"homepage": "https://www.newsmanapp.com"
+		}
+	],
+	"homepage": "https://www.newsmanapp.com",
+	"support": {
+		"issues": "https://github.com/Newsman/CS-Cart-Newsman/issues",
+		"docs": "https://github.com/Newsman/CS-Cart-Newsman/blob/master/README.md",
+		"source": "https://github.com/Newsman/CS-Cart-Newsman"
+	},
+	"keywords": [
+		"newsman",
+		"cs-cart",
+		"cscart",
+		"multi-vendor",
+		"newsletter",
+		"remarketing",
+		"marketing",
+		"email",
+		"sms",
+		"subscriber"
+	],
+	"require": {
+		"php": ">=7.4.0",
+		"greenlion/php-sql-parser": "^4.7"
+	}
+}
