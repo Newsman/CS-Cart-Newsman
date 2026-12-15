@@ -42,10 +42,12 @@ class CronOrders extends SendOrders
         }
 
         $results = array();
-        for ($start = 0; $start < $count; $start += self::DEFAULT_PAGE_SIZE) {
+        // One call to NewsMAN for each batch of orders, read from the database in smaller pages.
+        $pageSize = $this->getBatchSize();
+        for ($start = 0; $start < $count; $start += $pageSize) {
             $pageData = $data;
             $pageData['start'] = $start;
-            $pageData['limit'] = self::DEFAULT_PAGE_SIZE;
+            $pageData['limit'] = $pageSize;
 
             $result = parent::process($pageData);
             $results[] = $result;

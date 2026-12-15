@@ -5,7 +5,7 @@ namespace Tygh\Addons\Newsman\Action\Order;
 use Tygh\Addons\Newsman\Api\Client;
 use Tygh\Addons\Newsman\Config;
 use Tygh\Addons\Newsman\Logger;
-use Tygh\Addons\Newsman\Service\Remarketing\SaveOrders;
+use Tygh\Addons\Newsman\Service\SaveOrder;
 
 class Save
 {
@@ -15,17 +15,17 @@ class Save
     /** @var Logger */
     protected $logger;
 
-    /** @var SaveOrders */
-    protected $saveOrdersService;
+    /** @var SaveOrder */
+    protected $saveOrderService;
 
     /** @var StatusMapper */
     protected $statusMapper;
 
-    public function __construct(Config $config, Logger $logger, SaveOrders $saveOrdersService)
+    public function __construct(Config $config, Logger $logger, SaveOrder $saveOrderService)
     {
         $this->config = $config;
         $this->logger = $logger;
-        $this->saveOrdersService = $saveOrdersService;
+        $this->saveOrderService = $saveOrderService;
         $this->statusMapper = new StatusMapper();
     }
 
@@ -113,11 +113,9 @@ class Save
             json_encode(array('details' => $details, 'products' => $products))
         ));
 
-        $orderRow = $details;
-        $orderRow['products'] = $products;
-
+        // One order goes to remarketing.saveOrder: unlike remarketing.saveOrders, it has no rate limit.
         try {
-            $result = $this->saveOrdersService->execute($this->config->getListId(), array($orderRow));
+            $result = $this->saveOrderService->execute($details, $products);
         } catch (\Exception $e) {
             $this->logger->error(sprintf('Failed to save order #%d: %s', $orderId, $e->getMessage()));
             return false;

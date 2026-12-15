@@ -45,6 +45,10 @@ class SaveOrder
 
         $result = $this->client->post($context, array(), $postParams);
 
+        if (isset($result['error'])) {
+            throw new \RuntimeException('remarketing.saveOrder API error: ' . Client::errorMessage($result), isset($result['code']) ? (int) $result['code'] : 0);
+        }
+
         $this->logger->info(sprintf('Saved order %s', $orderId));
 
         return $result;

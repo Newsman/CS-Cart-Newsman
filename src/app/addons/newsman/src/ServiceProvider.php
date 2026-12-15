@@ -199,7 +199,7 @@ class ServiceProvider implements ServiceProviderInterface
             return new OrderSave(
                 $app['addons.newsman.config'],
                 $app['addons.newsman.logger'],
-                $app['addons.newsman.service.save_orders']
+                $app['addons.newsman.service.save_order']
             );
         };
 
